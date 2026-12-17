@@ -1,0 +1,70 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+/playwright-report/
+/test-results/
+/blob-report/
+/playwright/.cache/
+
+# local database + uploads
+/.data/
+/evals/results/
+
+# clerk local claim metadata (never commit)
+/.clerk/
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+!.env.example
+
+# playwright authentication state
+/e2e/.auth/
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# local dev logs
+dev.out.log
+dev.err.log
+
+# legacy Python app artifacts kept in this repo
+__pycache__/
+.envrc
+.venv/
+fly.toml
+
+# accidental local test database dumps (never push)
+/tests/.tmp/
+
