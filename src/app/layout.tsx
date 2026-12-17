@@ -6,6 +6,8 @@ import { ThemeInit } from "@/components/theme-init";
 import { APP_NAME, APP_TAGLINE } from "@/lib/constants";
 import "./globals.css";
 
+const hasClerk = !!process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY;
+
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -72,6 +74,24 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  const content = (
+    <>
+      <ThemeInit />
+      {children}
+      <Toaster
+        position="bottom-center"
+        toastOptions={{
+          classNames: {
+            toast:
+              "!bg-[var(--surface)] !text-[var(--foreground)] !border-[var(--border)] !shadow-lift",
+            description: "!text-[var(--muted)]",
+            actionButton: "!bg-[var(--primary)] !text-[var(--primary-foreground)]",
+          },
+        }}
+      />
+    </>
+  );
+
   return (
     <html
       lang="en"
@@ -79,21 +99,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} h-full antialiased`}
     >
       <body className="min-h-full">
-        <ClerkProvider>
-          <ThemeInit />
-          {children}
-          <Toaster
-          position="bottom-center"
-          toastOptions={{
-            classNames: {
-              toast:
-                "!bg-[var(--surface)] !text-[var(--foreground)] !border-[var(--border)] !shadow-lift",
-              description: "!text-[var(--muted)]",
-              actionButton: "!bg-[var(--primary)] !text-[var(--primary-foreground)]",
-            },
-          }}
-          />
-        </ClerkProvider>
+        {hasClerk ? <ClerkProvider>{content}</ClerkProvider> : content}
       </body>
     </html>
   );

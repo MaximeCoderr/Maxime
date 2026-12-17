@@ -1,5 +1,13 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { Show } from "@clerk/nextjs";
+
+const hasClerk = !!process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY;
+
+function AuthShow({ when, children }: { when: "signed-in" | "signed-out"; children: ReactNode }) {
+  if (!hasClerk) return when === "signed-out" ? <>{children}</> : null;
+  return <Show when={when}>{children}</AuthShow>;
+}
 import {
   ArrowRight,
   Brain,
@@ -26,7 +34,7 @@ export const metadata = {
 function PrimaryCta({ className = "" }: { className?: string }) {
   return (
     <>
-      <Show when="signed-out">
+      <AuthShow when="signed-out">
         <Link
           href="/sign-up"
           className={`inline-flex items-center justify-center gap-2 rounded-full bg-[var(--primary)] px-5 py-3 text-sm font-semibold text-[var(--primary-foreground)] shadow-soft transition-all hover:-translate-y-0.5 hover:bg-[var(--primary-strong)] ${className}`}
@@ -34,8 +42,8 @@ function PrimaryCta({ className = "" }: { className?: string }) {
           Start free
           <ArrowRight className="size-4" />
         </Link>
-      </Show>
-      <Show when="signed-in">
+      </AuthShow>
+      <AuthShow when="signed-in">
         <Link
           href="/chat"
           className={`inline-flex items-center justify-center gap-2 rounded-full bg-[var(--primary)] px-5 py-3 text-sm font-semibold text-[var(--primary-foreground)] shadow-soft transition-all hover:-translate-y-0.5 hover:bg-[var(--primary-strong)] ${className}`}
@@ -43,7 +51,7 @@ function PrimaryCta({ className = "" }: { className?: string }) {
           Open LifePilot
           <ArrowRight className="size-4" />
         </Link>
-      </Show>
+      </AuthShow>
     </>
   );
 }
@@ -91,22 +99,22 @@ export default function HomePage() {
             <div className="hidden sm:block">
               <ThemeToggle compact />
             </div>
-            <Show when="signed-out">
+            <AuthShow when="signed-out">
               <Link
                 href="/sign-in"
                 className="hidden rounded-full px-3 py-2 text-sm font-medium text-[var(--muted)] transition-colors hover:text-[var(--foreground)] sm:block"
               >
                 Sign in
               </Link>
-            </Show>
-            <Show when="signed-in">
+            </AuthShow>
+            <AuthShow when="signed-in">
               <Link
                 href="/chat"
                 className="rounded-full px-3 py-2 text-sm font-medium text-[var(--muted)] transition-colors hover:text-[var(--foreground)]"
               >
                 My chats
               </Link>
-            </Show>
+            </AuthShow>
             <PrimaryCta className="!px-4 !py-2 !text-[0.8rem]" />
           </div>
         </div>

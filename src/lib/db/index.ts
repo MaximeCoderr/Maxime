@@ -67,10 +67,15 @@ async function createDatabase(): Promise<Database> {
     return db as unknown as Database;
   }
 
+  // Serverless/production without a hosted DB: use an ephemeral PGlite store so the
+  // app can boot and be previewed. Data is not durable; set DATABASE_URL for persistence.
   if (process.env.VERCEL || process.env.REQUIRE_REMOTE_DB === "true") {
-    throw new Error(
-      "DATABASE_URL is required in production. Create a Neon Postgres database and set DATABASE_URL.",
-    );
+    const dataDir = path.join(os.tmpdir(), "lifepilot-pglite");
+    mkdirSync(dataDir, { recursive: true });
+    const client = new PGlite(dataDir);
+    const db = drizzlePglite(client, { schema });
+    await migratePglite(db, { migrationsFolder: migrationsFolder() });
+    return db as unknown as Database;
   }
 
   const dataDir = localDataDir();
