@@ -1,13 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Show } from "@clerk/nextjs";
-
-const hasClerk = !!process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY;
-
-function AuthShow({ when, children }: { when: "signed-in" | "signed-out"; children: ReactNode }) {
-  if (!hasClerk) return when === "signed-out" ? <>{children}</> : null;
-  return <Show when={when}>{children}</AuthShow>;
-}
 import {
   ArrowRight,
   Brain,
@@ -24,6 +17,13 @@ import { Brand, BrandMark } from "@/components/brand";
 import { ModeIcon } from "@/components/mode-icon";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { APP_TAGLINE, UI_MODE_LIST } from "@/lib/constants";
+
+const hasClerk = !!process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY;
+
+function AuthShow({ when, children }: { when: "signed-in" | "signed-out"; children: ReactNode }) {
+  if (!hasClerk) return when === "signed-out" ? <>{children}</> : null;
+  return <Show when={when}>{children}</Show>;
+}
 
 export const metadata = {
   title: {
