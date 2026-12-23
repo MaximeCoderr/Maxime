@@ -1,23 +1,13 @@
 "use client";
 
 import { SignIn } from "@clerk/nextjs";
-import { useSignIn } from "@clerk/nextjs";
 import { Suspense } from "react";
 import Link from "next/link";
 import { Brand } from "@/components/brand";
+import { AuthUnavailable } from "@/components/auth-unavailable";
 import { UI_MODE_LIST } from "@/lib/constants";
-import { GitBranch } from "lucide-react";
 
-export function SignInClient() {
-  const { signIn } = useSignIn();
-
-  const handleGitHubSignIn = async () => {
-    await signIn.create({
-      strategy: "oauth_github",
-      redirectUrl: "/chat",
-    });
-  };
-
+export function SignInClient({ authEnabled }: { authEnabled: boolean }) {
   return (
     <main className="grid min-h-dvh lg:grid-cols-[1.05fr_1fr]">
       <section className="relative hidden overflow-hidden border-r border-[var(--border)] bg-[var(--surface-2)] p-10 lg:flex lg:flex-col lg:justify-between">
@@ -73,17 +63,8 @@ export function SignInClient() {
                 <div className="h-[420px] w-full animate-pulse rounded-2xl border border-[var(--border)] bg-[var(--surface)]" />
               }
             >
-              <SignIn />
+              {authEnabled ? <SignIn /> : <AuthUnavailable />}
             </Suspense>
-            <div className="mt-6">
-              <button
-                onClick={handleGitHubSignIn}
-                className="w-full flex items-center justify-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-sm font-medium text-[var(--foreground)] hover:bg-[var(--surface-2)] transition-colors"
-              >
-                <GitBranch className="size-5" aria-hidden="true" />
-                Continue with GitHub
-              </button>
-            </div>
             <p className="mt-6 text-center text-xs leading-relaxed text-[var(--muted)]">
               By continuing you agree to our{" "}
               <Link href="/terms" className="underline underline-offset-2 hover:text-[var(--foreground)]">

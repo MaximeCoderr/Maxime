@@ -6,5 +6,5 @@ export const metadata = {
 };
 
 export default function SignUpPage() {
-  return <SignUpClient />;
+  return <SignUpClient authEnabled={!!process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY} />;
 }

@@ -1,22 +1,13 @@
 "use client";
 
 import { SignUp } from "@clerk/nextjs";
-import { useSignUp } from "@clerk/nextjs";
 import { Suspense } from "react";
 import Link from "next/link";
 import { Brand } from "@/components/brand";
+import { AuthUnavailable } from "@/components/auth-unavailable";
 import { UI_MODE_LIST } from "@/lib/constants";
-import { GitBranch } from "lucide-react";
 
-export function SignUpClient() {
-  const { signUp } = useSignUp();
-
-  const handleGitHubSignUp = async () => {
-    await signUp.create({
-      strategy: "oauth_github",
-    });
-  };
-
+export function SignUpClient({ authEnabled }: { authEnabled: boolean }) {
   return (
     <main className="grid min-h-dvh lg:grid-cols-[1fr_1.05fr]">
       <section className="flex flex-col">
@@ -39,17 +30,8 @@ export function SignUpClient() {
                 <div className="h-[480px] w-full animate-pulse rounded-2xl border border-[var(--border)] bg-[var(--surface)]" />
               }
             >
-              <SignUp />
+              {authEnabled ? <SignUp /> : <AuthUnavailable />}
             </Suspense>
-            <div className="mt-6">
-              <button
-                onClick={handleGitHubSignUp}
-                className="w-full flex items-center justify-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-sm font-medium text-[var(--foreground)] hover:bg-[var(--surface-2)] transition-colors"
-              >
-                <GitBranch className="size-5" aria-hidden="true" />
-                Continue with GitHub
-              </button>
-            </div>
             <p className="mt-6 text-center text-xs leading-relaxed text-[var(--muted)]">
               By creating an account you agree to our{" "}
               <Link href="/terms" className="underline underline-offset-2 hover:text-[var(--foreground)]">

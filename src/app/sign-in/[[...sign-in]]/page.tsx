@@ -6,5 +6,5 @@ export const metadata = {
 };
 
 export default function SignInPage() {
-  return <SignInClient />;
+  return <SignInClient authEnabled={!!process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY} />;
 }

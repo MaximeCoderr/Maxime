@@ -12,7 +12,13 @@ export class UnauthorizedError extends Error {
   }
 }
 
+export const isClerkConfigured =
+  !!process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY && !!process.env.CLERK_SECRET_KEY;
+
 export async function getSessionUser(): Promise<UserRow | null> {
+  // Without Clerk keys the middleware is disabled, so auth() would throw.
+  if (!isClerkConfigured) return null;
+
   const { userId } = await auth();
   if (!userId) return null;
 
